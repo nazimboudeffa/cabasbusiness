@@ -9,11 +9,8 @@ export default function Footer() {
               Find your next cabas
           </div>
           <div className="flex flex-wrap gap-5 text-sm text-muted-foreground">
-            <Link href="https://www.facebook.com/rapidosaas" target="_blank" className="hover:underline">
-              Facebook
-            </Link>
-            <Link href="https://github.com/rapidosaas" target="_blank" className="hover:underline">
-              GitHub
+            <Link href="/about" target="_blank" className="hover:underline">
+              About
             </Link>
           </div>
           <div className="flex flex-wrap gap-5 text-sm text-muted-foreground">
