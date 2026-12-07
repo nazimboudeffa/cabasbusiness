@@ -24,6 +24,7 @@ import { toast } from "sonner";
 import Profile from "@/lib/types/profile";
 
 import { randomImages } from "@/lib/avatars";
+import { isUsernameReserved } from "@/lib/reserved-usernames";
 
 export default function ProfileForm() {
     const { data: session } = useSession();
@@ -72,7 +73,14 @@ export default function ProfileForm() {
     console.log('Default Values:', defaultValues);
 
 
-    const checkUsernameAvailability = async (username: string, userId: string | undefined) => {
+    const checkUsernameAvailability = async (
+      username: string,
+      userId: string | undefined,
+    ) => {
+      if (isUsernameReserved(username)) {
+        return false;
+      }
+
       const response = await fetch("/api/dashboard/check-username", {
         method: "POST",
         headers: {
@@ -85,9 +93,14 @@ export default function ProfileForm() {
     };
 
     async function onSubmit(values: ProfileValues) {
+        if (isUsernameReserved(values.username)) {
+          setUsernameError("This username is reserved and cannot be used");
+          return;
+        }
+
         const isAvailable = await checkUsernameAvailability(values.username, session?.user?.id);
         if (!isAvailable) {
-          setUsernameError('Username is already taken');
+          setUsernameError("Username is already taken");
           return;
         } else {
           setUsernameError("");
