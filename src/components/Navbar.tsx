@@ -47,10 +47,6 @@ export default function Navbar() {
 
   const NavLinks = [
     { 
-      href: "/lines", 
-      label: "Lines",
-    },
-    { 
       href: "/about", 
       label: "About",
     },
@@ -63,11 +59,7 @@ export default function Navbar() {
     },
     { 
       href: "/u", 
-      label: "Importers",
-    },
-    { 
-      href: "/needs", 
-      label: "Needs",
+      label: "Cummunity",
     },
   ];
 
