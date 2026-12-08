@@ -110,7 +110,7 @@ export default function LineForm({
         noValidate
         onSubmit={handleSubmit(submit)}
       >
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="space-y-5">
           <FormField
             control={control}
             name="origin"
@@ -148,7 +148,7 @@ export default function LineForm({
           />
         </div>
 
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="space-y-5">
           <FormField
             control={control}
             name="departureAt"
@@ -193,7 +193,7 @@ export default function LineForm({
           />
         </div>
 
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="space-y-5">
           <FormField
             control={control}
             name="capacityGrams"
