@@ -47,12 +47,20 @@ export default function Navbar() {
 
   const NavLinks = [
     { 
+      href: "/lines", 
+      label: "Lines",
+    },
+    { 
       href: "/about", 
       label: "About",
     },
   ];
 
   const AuthenticatedNavLinks = [
+    { 
+      href: "/lines", 
+      label: "Lines",
+    },
     { 
       href: "/u", 
       label: "Importers",

@@ -56,7 +56,7 @@ export default function RootLayout({
         />
         <Script
           defer
-          data-domain="cabasbusiness.com"
+          data-domain="cabashub.com"
           src="https://plausible.codewithadu.de/js/script.js"
         />
       </body>
