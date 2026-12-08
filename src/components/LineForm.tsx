@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
+import CityInput from "@/components/CityInput";
 import LoadingButton from "@/components/LoadingButton";
 import {
   Form,
@@ -118,10 +119,13 @@ export default function LineForm({
               <FormItem>
                 <FormLabel>Departure point</FormLabel>
                 <FormControl>
-                  <Input
-                    {...field}
+                  <CityInput
+                    ref={field.ref}
+                    name={field.name}
                     value={field.value ?? ""}
-                    placeholder="e.g. Paris, France"
+                    onChange={(value) => field.onChange(value)}
+                    onBlur={field.onBlur}
+                    placeholder="Start typing a city, e.g. Paris"
                   />
                 </FormControl>
                 <FormMessage />
@@ -136,10 +140,13 @@ export default function LineForm({
               <FormItem>
                 <FormLabel>Arrival point</FormLabel>
                 <FormControl>
-                  <Input
-                    {...field}
+                  <CityInput
+                    ref={field.ref}
+                    name={field.name}
                     value={field.value ?? ""}
-                    placeholder="e.g. Algiers, Algeria"
+                    onChange={(value) => field.onChange(value)}
+                    onBlur={field.onBlur}
+                    placeholder="Start typing a city, e.g. Algiers"
                   />
                 </FormControl>
                 <FormMessage />
